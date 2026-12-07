@@ -1,4 +1,5 @@
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { processClaim } from './processClaim';
 import type { Claim, Policy } from './types';
 
 const examplePolicies: Policy[] = [
@@ -28,7 +29,38 @@ const exampleClaim: Claim = {
 };
 
 describe('processClaim', () => {
-  it.todo('policy must be active on the incidentDate');
+  describe('policy must be active on the incidentDate', () => {
+    it('rejects a claim before the policy startDate', () => {
+      const claim = { ...exampleClaim, incidentDate: new Date('2022-12-31') };
+
+      expect(processClaim(claim, examplePolicies)).toEqual({
+        approved: false,
+        payout: 0,
+        reasonCode: 'POLICY_INACTIVE',
+      });
+    });
+
+    it('rejects a claim after the policy endDate', () => {
+      const claim = { ...exampleClaim, incidentDate: new Date('2024-01-02') };
+
+      expect(processClaim(claim, examplePolicies)).toEqual({
+        approved: false,
+        payout: 0,
+        reasonCode: 'POLICY_INACTIVE',
+      });
+    });
+
+    it("checks the claim's policy, not another policy active on that date", () => {
+      const claim = { ...exampleClaim, incidentDate: new Date('2022-12-31') };
+
+      expect(processClaim(claim, [...examplePolicies].reverse())).toEqual({
+        approved: false,
+        payout: 0,
+        reasonCode: 'POLICY_INACTIVE',
+      });
+    });
+  });
+
   it.todo("incidentType must be included in the policy's coveredIncidents");
   it.todo('payout equals amountClaimed minus deductible');
   it.todo('returns payout 0 with ZERO_PAYOUT when payout is zero or negative');

@@ -26,8 +26,12 @@ npm run typecheck
 
 ## Decisions / Trade-offs
 
-_To be filled in as the implementation progresses._
+- Dates are calendar dates in a single timezone (UTC); `new Date('YYYY-MM-DD')` parses as UTC midnight. In production I'd use a date-only type instead of `Date`.
+- A policy is active on its `startDate` and `endDate` (inclusive).
+- Monetary amounts are whole dollars stored as `number`. In production I'd use integer cents or a decimal type to avoid floating-point rounding.
+- Every claim's `policyId` is assumed to exist in the provided policies.
 
 ## With More Time
 
-_To be filled in before submission._
+- Add a `POLICY_NOT_FOUND` reason code for claims referencing an unknown policy.
+- Validate inputs (negative amounts, invalid dates, duplicate policy IDs).
