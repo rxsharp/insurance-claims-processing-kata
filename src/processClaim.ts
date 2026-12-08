@@ -7,5 +7,9 @@ export function processClaim(claim: Claim, policies: Policy[]): ClaimEvaluation 
     return { approved: false, payout: 0, reasonCode: 'POLICY_INACTIVE' };
   }
 
+  if (!policy.coveredIncidents.includes(claim.incidentType)) {
+    return { approved: false, payout: 0, reasonCode: 'NOT_COVERED' };
+  }
+
   throw new Error('Not implemented');
 }
