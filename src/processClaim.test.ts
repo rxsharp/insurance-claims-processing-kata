@@ -74,7 +74,16 @@ describe('processClaim', () => {
     });
   });
 
-  it.todo('payout equals amountClaimed minus deductible');
+  describe('payout equals amountClaimed minus deductible', () => {
+    it('approves a claim and pays amountClaimed minus deductible', () => {
+      expect(processClaim(exampleClaim, examplePolicies)).toEqual({
+        approved: true,
+        payout: 2500,
+        reasonCode: 'APPROVED',
+      });
+    });
+  });
+
   it.todo('returns payout 0 with ZERO_PAYOUT when payout is zero or negative');
   it.todo('payout may not exceed the coverageLimit');
 });
