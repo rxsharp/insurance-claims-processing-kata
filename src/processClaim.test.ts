@@ -106,5 +106,15 @@ describe('processClaim', () => {
     });
   });
 
-  it.todo('payout may not exceed the coverageLimit');
+  describe('payout may not exceed the coverageLimit', () => {
+    it('caps the payout at the coverageLimit', () => {
+      const claim = { ...exampleClaim, amountClaimed: 15000 };
+
+      expect(processClaim(claim, examplePolicies)).toEqual({
+        approved: true,
+        payout: 10000,
+        reasonCode: 'APPROVED',
+      });
+    });
+  });
 });
