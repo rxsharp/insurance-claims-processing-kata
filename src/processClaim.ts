@@ -11,5 +11,10 @@ export function processClaim(claim: Claim, policies: Policy[]): ClaimEvaluation 
     return { approved: false, payout: 0, reasonCode: 'NOT_COVERED' };
   }
 
-  return { approved: true, payout: claim.amountClaimed - policy.deductible, reasonCode: 'APPROVED' };
+  const payout = claim.amountClaimed - policy.deductible;
+  if (payout <= 0) {
+    return { approved: false, payout: 0, reasonCode: 'ZERO_PAYOUT' };
+  }
+
+  return { approved: true, payout, reasonCode: 'APPROVED' };
 }
