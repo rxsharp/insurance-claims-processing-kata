@@ -11,5 +11,5 @@ export function processClaim(claim: Claim, policies: Policy[]): ClaimEvaluation 
     return { approved: false, payout: 0, reasonCode: 'NOT_COVERED' };
   }
 
-  throw new Error('Not implemented');
+  return { approved: true, payout: claim.amountClaimed - policy.deductible, reasonCode: 'APPROVED' };
 }
