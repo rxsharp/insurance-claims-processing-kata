@@ -84,6 +84,27 @@ describe('processClaim', () => {
     });
   });
 
-  it.todo('returns payout 0 with ZERO_PAYOUT when payout is zero or negative');
+  describe('payout of zero or less returns 0 with ZERO_PAYOUT', () => {
+    it('rejects a claim where amountClaimed equals the deductible', () => {
+      const claim = { ...exampleClaim, amountClaimed: 500 };
+
+      expect(processClaim(claim, examplePolicies)).toEqual({
+        approved: false,
+        payout: 0,
+        reasonCode: 'ZERO_PAYOUT',
+      });
+    });
+
+    it('rejects a claim where amountClaimed is less than the deductible', () => {
+      const claim = { ...exampleClaim, amountClaimed: 200 };
+
+      expect(processClaim(claim, examplePolicies)).toEqual({
+        approved: false,
+        payout: 0,
+        reasonCode: 'ZERO_PAYOUT',
+      });
+    });
+  });
+
   it.todo('payout may not exceed the coverageLimit');
 });
