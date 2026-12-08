@@ -16,5 +16,9 @@ export function processClaim(claim: Claim, policies: Policy[]): ClaimEvaluation 
     return { approved: false, payout: 0, reasonCode: 'ZERO_PAYOUT' };
   }
 
-  return { approved: true, payout, reasonCode: 'APPROVED' };
+  return {
+    approved: true,
+    payout: Math.min(payout, policy.coverageLimit),
+    reasonCode: 'APPROVED',
+  };
 }
