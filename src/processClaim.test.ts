@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { processClaim } from './processClaim';
-import type { Claim, Policy } from './types';
+import type { Claim, IncidentType, Policy } from './types';
 
 const examplePolicies: Policy[] = [
   {
@@ -61,7 +61,19 @@ describe('processClaim', () => {
     });
   });
 
-  it.todo("incidentType must be included in the policy's coveredIncidents");
+  describe("incidentType must be included in the policy's coveredIncidents", () => {
+    it('rejects a claim for an uncovered incidentType', () => {
+      const uncoveredIncident: IncidentType = 'theft';
+      const claim: Claim = { ...exampleClaim, incidentType: uncoveredIncident };
+
+      expect(processClaim(claim, examplePolicies)).toEqual({
+        approved: false,
+        payout: 0,
+        reasonCode: 'NOT_COVERED',
+      });
+    });
+  });
+
   it.todo('payout equals amountClaimed minus deductible');
   it.todo('returns payout 0 with ZERO_PAYOUT when payout is zero or negative');
   it.todo('payout may not exceed the coverageLimit');
